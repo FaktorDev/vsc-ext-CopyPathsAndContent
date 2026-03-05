@@ -1,0 +1,50 @@
+{
+  "name": "copy-paths-and-contents",
+  "displayName": "Copy Paths and Contents",
+  "publisher": "alexf",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onCommand:fgs.copyPathsAndContents"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "fgs.copyPathsAndContents",
+        "title": "Copy Paths + Contents"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "fgs.copyPathsAndContents",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "fgs.copyPathsAndContents",
+        "key": "ctrl+shift+c",
+        "when": "explorerViewletVisible && filesExplorerFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.7.1",
+    "typescript": "^5.5.4"
+  }
+}
