@@ -1,0 +1,415 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Faktor AI Patch v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "type",
+    "id",
+    "title",
+    "ops"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "type": {
+      "const": "patch"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "ops": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1000,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path"
+            ],
+            "properties": {
+              "op": {
+                "const": "create"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "content": {
+                "type": "string"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n]*$"
+                }
+              },
+              "contentFile": {
+                "type": "string",
+                "pattern": "^files/"
+              },
+              "finalNewline": {
+                "type": "boolean"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "content"
+                ]
+              },
+              {
+                "required": [
+                  "lines"
+                ]
+              },
+              {
+                "required": [
+                  "contentFile"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "finalNewline": [
+                "lines"
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path",
+              "expectedSha256"
+            ],
+            "properties": {
+              "op": {
+                "const": "write"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expectedSha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "content": {
+                "type": "string"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n]*$"
+                }
+              },
+              "contentFile": {
+                "type": "string",
+                "pattern": "^files/"
+              },
+              "finalNewline": {
+                "type": "boolean"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "content"
+                ]
+              },
+              {
+                "required": [
+                  "lines"
+                ]
+              },
+              {
+                "required": [
+                  "contentFile"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "finalNewline": [
+                "lines"
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path",
+              "find",
+              "replace"
+            ],
+            "properties": {
+              "op": {
+                "const": "replace"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "find": {
+                "type": "string",
+                "minLength": 1
+              },
+              "replace": {
+                "type": "string"
+              },
+              "expectedSha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "expectedCount": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path",
+              "anchor"
+            ],
+            "properties": {
+              "op": {
+                "const": "insertBefore"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "anchor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expectedSha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "content": {
+                "type": "string"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n]*$"
+                }
+              },
+              "contentFile": {
+                "type": "string",
+                "pattern": "^files/"
+              },
+              "finalNewline": {
+                "type": "boolean"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "content"
+                ]
+              },
+              {
+                "required": [
+                  "lines"
+                ]
+              },
+              {
+                "required": [
+                  "contentFile"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "finalNewline": [
+                "lines"
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path",
+              "anchor"
+            ],
+            "properties": {
+              "op": {
+                "const": "insertAfter"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "anchor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expectedSha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "content": {
+                "type": "string"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n]*$"
+                }
+              },
+              "contentFile": {
+                "type": "string",
+                "pattern": "^files/"
+              },
+              "finalNewline": {
+                "type": "boolean"
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "content"
+                ]
+              },
+              {
+                "required": [
+                  "lines"
+                ]
+              },
+              {
+                "required": [
+                  "contentFile"
+                ]
+              }
+            ],
+            "dependentRequired": {
+              "finalNewline": [
+                "lines"
+              ]
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path",
+              "expectedSha256"
+            ],
+            "properties": {
+              "op": {
+                "const": "delete"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expectedSha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "from",
+              "to",
+              "expectedSha256"
+            ],
+            "properties": {
+              "op": {
+                "const": "rename"
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expectedSha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "from",
+              "to",
+              "expectedSha256"
+            ],
+            "properties": {
+              "op": {
+                "const": "copy"
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expectedSha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op",
+              "path"
+            ],
+            "properties": {
+              "op": {
+                "const": "createDirectory"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
