@@ -95,8 +95,7 @@
             "additionalProperties": false,
             "required": [
               "op",
-              "path",
-              "expectedSha256"
+              "path"
             ],
             "properties": {
               "op": {
@@ -108,7 +107,8 @@
               },
               "expectedSha256": {
                 "type": "string",
-                "pattern": "^[a-fA-F0-9]{64}$"
+                "pattern": "^[a-fA-F0-9]{64}$",
+                "description": "Required for existing source files; optional for files created earlier in this patch."
               },
               "content": {
                 "type": "string"
@@ -320,8 +320,7 @@
             "additionalProperties": false,
             "required": [
               "op",
-              "path",
-              "expectedSha256"
+              "path"
             ],
             "properties": {
               "op": {
@@ -333,7 +332,8 @@
               },
               "expectedSha256": {
                 "type": "string",
-                "pattern": "^[a-fA-F0-9]{64}$"
+                "pattern": "^[a-fA-F0-9]{64}$",
+                "description": "Required for existing source files; optional for files created earlier in this patch."
               }
             }
           },
@@ -343,8 +343,7 @@
             "required": [
               "op",
               "from",
-              "to",
-              "expectedSha256"
+              "to"
             ],
             "properties": {
               "op": {
@@ -360,7 +359,8 @@
               },
               "expectedSha256": {
                 "type": "string",
-                "pattern": "^[a-fA-F0-9]{64}$"
+                "pattern": "^[a-fA-F0-9]{64}$",
+                "description": "Required for existing source files; optional for files created earlier in this patch."
               }
             }
           },
@@ -370,8 +370,7 @@
             "required": [
               "op",
               "from",
-              "to",
-              "expectedSha256"
+              "to"
             ],
             "properties": {
               "op": {
@@ -387,7 +386,8 @@
               },
               "expectedSha256": {
                 "type": "string",
-                "pattern": "^[a-fA-F0-9]{64}$"
+                "pattern": "^[a-fA-F0-9]{64}$",
+                "description": "Required for existing source files; optional for files created earlier in this patch."
               }
             }
           },
@@ -410,6 +410,11 @@
           }
         ]
       }
+    },
+    "baseProjectSha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$",
+      "description": "Required for Apply; absent only for R01 legacy preview."
     }
   }
 }

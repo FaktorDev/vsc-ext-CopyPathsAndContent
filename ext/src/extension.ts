@@ -1,3 +1,4 @@
+import { activateNative } from './ui/NativeExtension';
 import * as vscode from "vscode";
 import * as path from "path";
 
@@ -77,6 +78,5 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   context.subscriptions.push(cmd);
+  activateNative(context);
 }
-
-export function deactivate() {}

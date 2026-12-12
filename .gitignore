@@ -416,3 +416,11 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Faktor AI generated artifacts
+/artifacts/
+.patch/
+
+# Faktor AI local snapshots and generated artifacts
+.patch/
+artifacts/

@@ -1,8 +1,8 @@
 {
   "name": "copy-paths-and-contents",
-  "displayName": "Copy Paths and Contents",
+  "displayName": "Faktor AI — Copy Paths and Contents",
   "publisher": "alexf",
-  "version": "0.0.1",
+  "version": "0.3.0",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -11,19 +11,341 @@
   ],
   "main": "./out/src/extension.js",
   "activationEvents": [
-    "onCommand:fgs.copyPathsAndContents"
+    "onCommand:fgs.copyPathsAndContents",
+    "onView:faktorAi.context",
+    "onView:faktorAi.patches",
+    "onView:faktorAi.history",
+    "onView:faktorAi.changes",
+    "onView:faktorAi.results"
   ],
   "contributes": {
     "commands": [
       {
         "command": "fgs.copyPathsAndContents",
         "title": "Copy Paths + Contents"
+      },
+      {
+        "command": "faktorAi.collectFull",
+        "title": "Collect Project Context",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/collect.svg",
+          "dark": "media/icons/dark/collect.svg"
+        }
+      },
+      {
+        "command": "faktorAi.collectSelected",
+        "title": "Collect Selected Files",
+        "category": "Faktor AI"
+      },
+      {
+        "command": "faktorAi.collectTree",
+        "title": "Copy Project Tree",
+        "category": "Faktor AI"
+      },
+      {
+        "command": "faktorAi.importClipboard",
+        "title": "Import Patch from Clipboard",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/copy.svg",
+          "dark": "media/icons/dark/copy.svg"
+        }
+      },
+      {
+        "command": "faktorAi.refreshPatches",
+        "title": "Refresh Patches",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/refresh.svg",
+          "dark": "media/icons/dark/refresh.svg"
+        }
+      },
+      {
+        "command": "faktorAi.previewPatch",
+        "title": "Preview Patch",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/preview.svg",
+          "dark": "media/icons/dark/preview.svg"
+        }
+      },
+      {
+        "command": "faktorAi.openDiff",
+        "title": "Open Patch Diff",
+        "category": "Faktor AI"
+      },
+      {
+        "command": "faktorAi.collectMarkdown",
+        "title": "Copy Context as Markdown",
+        "category": "Faktor AI",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "faktorAi.applyPatch",
+        "title": "Apply Patch",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/apply.svg",
+          "dark": "media/icons/dark/apply.svg"
+        }
+      },
+      {
+        "command": "faktorAi.commitChanges",
+        "title": "Commit Local Changes",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/commit.svg",
+          "dark": "media/icons/dark/commit.svg"
+        }
+      },
+      {
+        "command": "faktorAi.restoreCheckpoint",
+        "title": "Restore Checkpoint",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/restore.svg",
+          "dark": "media/icons/dark/restore.svg"
+        }
+      },
+      {
+        "command": "faktorAi.compareCheckpoint",
+        "title": "Compare Checkpoints",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/preview.svg",
+          "dark": "media/icons/dark/preview.svg"
+        }
+      },
+      {
+        "command": "faktorAi.undo",
+        "title": "Undo Checkpoint",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/undo.svg",
+          "dark": "media/icons/dark/undo.svg"
+        }
+      },
+      {
+        "command": "faktorAi.redo",
+        "title": "Redo Checkpoint",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/redo.svg",
+          "dark": "media/icons/dark/redo.svg"
+        }
+      },
+      {
+        "command": "faktorAi.recover",
+        "title": "Recover Interrupted Transaction",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/recovery.svg",
+          "dark": "media/icons/dark/recovery.svg"
+        }
+      },
+      {
+        "command": "faktorAi.runVerification",
+        "title": "Run Verification",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/verification.svg",
+          "dark": "media/icons/dark/verification.svg"
+        }
+      },
+      {
+        "command": "faktorAi.showResult",
+        "title": "Show Verification Result",
+        "category": "Faktor AI",
+        "icon": "$(output)"
+      },
+      {
+        "command": "faktorAi.copyResult",
+        "title": "Copy Result for GPT",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/copy.svg",
+          "dark": "media/icons/dark/copy.svg"
+        }
+      },
+      {
+        "command": "faktorAi.importFiles",
+        "title": "Import JSON / ZIP",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/import.svg",
+          "dark": "media/icons/dark/import.svg"
+        }
+      },
+      {
+        "command": "faktorAi.startEdit",
+        "title": "Start Edit Session",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/edit.svg",
+          "dark": "media/icons/dark/edit.svg"
+        }
+      },
+      {
+        "command": "faktorAi.finishEdit",
+        "title": "Commit & Finish Editing",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/commit.svg",
+          "dark": "media/icons/dark/commit.svg"
+        }
+      },
+      {
+        "command": "faktorAi.discardEdit",
+        "title": "Discard Edit Session",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/discard.svg",
+          "dark": "media/icons/dark/discard.svg"
+        }
+      },
+      {
+        "command": "faktorAi.selectWorkspace",
+        "title": "Select Active Workspace",
+        "category": "Faktor AI"
+      },
+      {
+        "command": "faktorAi.openPatchFile",
+        "title": "Open Patch JSON",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/preview.svg",
+          "dark": "media/icons/dark/preview.svg"
+        }
+      },
+      {
+        "command": "faktorAi.removeIncomingPatch",
+        "title": "Archive Incoming Patch",
+        "category": "Faktor AI",
+        "icon": {
+          "light": "media/icons/light/discard.svg",
+          "dark": "media/icons/dark/discard.svg"
+        }
       }
     ],
     "menus": {
       "explorer/context": [
         {
           "command": "fgs.copyPathsAndContents",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.collectSelected",
+          "group": "navigation@99",
+          "when": "resourceScheme == file"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "faktorAi.refreshPatches",
+          "when": "view == faktorAi.patches",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.importClipboard",
+          "when": "view == faktorAi.patches",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.commitChanges",
+          "when": "view == faktorAi.changes",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.undo",
+          "when": "view == faktorAi.history",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.redo",
+          "when": "view == faktorAi.history",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.runVerification",
+          "when": "view == faktorAi.results",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.copyResult",
+          "when": "view == faktorAi.results",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.recover",
+          "when": "view == faktorAi.history",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.refreshPatches",
+          "when": "view == faktorAi.changes",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.collectFull",
+          "when": "view == faktorAi.context",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.importFiles",
+          "when": "view == faktorAi.patches",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.startEdit",
+          "when": "view == faktorAi.changes",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.finishEdit",
+          "when": "view == faktorAi.changes",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.discardEdit",
+          "when": "view == faktorAi.changes",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.selectWorkspace",
+          "when": "view == faktorAi.context && workspaceFolderCount > 1",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "faktorAi.previewPatch",
+          "when": "view == faktorAi.patches && (viewItem == faktorPatch || viewItem == faktorPatchBlocked)",
+          "group": "inline"
+        },
+        {
+          "command": "faktorAi.applyPatch",
+          "when": "view == faktorAi.patches && viewItem == faktorPatch",
+          "group": "inline"
+        },
+        {
+          "command": "faktorAi.restoreCheckpoint",
+          "when": "view == faktorAi.history && viewItem == faktorCheckpoint",
+          "group": "inline"
+        },
+        {
+          "command": "faktorAi.compareCheckpoint",
+          "when": "view == faktorAi.history && (viewItem == faktorCheckpoint || viewItem == faktorCheckpointBlocked)",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.openPatchFile",
+          "when": "view == faktorAi.patches && (viewItem == faktorPatch || viewItem == faktorPatchBlocked)",
+          "group": "navigation"
+        },
+        {
+          "command": "faktorAi.removeIncomingPatch",
+          "when": "view == faktorAi.patches && (viewItem == faktorPatch || viewItem == faktorPatchBlocked)",
           "group": "navigation"
         }
       ]
@@ -34,17 +356,122 @@
         "key": "ctrl+shift+c",
         "when": "explorerViewletVisible && filesExplorerFocus"
       }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "faktorAi",
+          "title": "Faktor AI",
+          "icon": "media/faktor.svg"
+        }
+      ]
+    },
+    "views": {
+      "faktorAi": [
+        {
+          "id": "faktorAi.context",
+          "name": "Collector",
+          "type": "webview"
+        },
+        {
+          "id": "faktorAi.patches",
+          "name": "Incoming Patches"
+        },
+        {
+          "id": "faktorAi.changes",
+          "name": "Local Changes",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "faktorAi.history",
+          "name": "History",
+          "visibility": "collapsed"
+        },
+        {
+          "id": "faktorAi.results",
+          "name": "Results",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Faktor AI",
+      "properties": {
+        "faktorAi.verificationProfiles": {
+          "type": "array",
+          "default": [],
+          "scope": "resource",
+          "description": "Explicitly confirmed local verification commands. Use executables, not shell strings.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "executable"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "executable": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cwd": {
+                "type": "string"
+              },
+              "timeoutSeconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3600
+              }
+            }
+          }
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          ".patch/*.json",
+          "!.patch/settings.json",
+          ".patch/inbox/*/patch.json"
+        ],
+        "url": "./schemas/patch.v1.schema.json"
+      }
     ]
   },
   "scripts": {
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
-    "vscode:prepublish": "npm run compile"
+    "compile": "npm run clean && tsc -p ./",
+    "watch": "npm run clean && tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "typecheck": "tsc -p ./ --noEmit",
+    "test": "npm run compile && node --test tests/*.test.cjs",
+    "package": "vsce package --no-dependencies --out ../artifacts/faktor-ai-r03.vsix",
+    "clean": "node scripts/clean.cjs"
   },
   "devDependencies": {
     "@types/node": "^20.14.9",
     "@types/vscode": "^1.90.0",
     "@vscode/vsce": "^3.7.1",
     "typescript": "^5.5.4"
+  },
+  "description": "Native TypeScript context collector, JSON patches and local checkpoint history.",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FaktorDev/vsc-ext-CopyPathsAndContent.git"
   }
 }
